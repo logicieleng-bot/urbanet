@@ -1,30 +1,35 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
-Future<void> main() async {
+import 'ecran_test.dart';
+import 'services/stockage_securise.dart';
+import 'services/sync_service.dart';
 
-  await dotenv.load(); // Load environment variables from .env file
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await dotenv.load(fileName: '.env');
+
   await Supabase.initialize(
-    url: dotenv.get('url'),
-    publishableKey: dotenv.get('publishableKey'),
+    url: dotenv.env['SUPABASE_URL']!,
+    publishableKey: dotenv.env['SUPABASE_PUBLISHABLE_KEY']!,
+    authOptions: FlutterAuthClientOptions(localStorage: StockageSecurise()),
   );
-  runApp(const MyApp());
+
+  SyncService().demarrer();
+
+  runApp(const ProviderScope(child: MonApp()));
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class MonApp extends StatelessWidget {
+  const MonApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'My App',
-      home: Scaffold(
-        appBar: AppBar(
-          title: const Text('My App'),
-        ),
-        
-      ),
+    return const MaterialApp(
+      title: 'Urbanet',
+      home: EcranTest(),
     );
   }
 }
