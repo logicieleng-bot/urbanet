@@ -63,6 +63,13 @@ class Signalement {
         createdAt: DateTime.parse(j['created_at'] as String),
       );
 
+  /// Conversion objet → JSON (booléens natifs), à l'inverse de [Signalement.fromJson].
+  Map<String, dynamic> toJson() => {
+        ...versLocal(),
+        'en_deplacement': enDeplacement,
+        'alerte_secousse': alerteSecousse,
+      };
+
   Map<String, dynamic> versLocal() => {
         'id': id,
         'user_id': userId,

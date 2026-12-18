@@ -1,5 +1,5 @@
 name: urbanet
-description: Application de signalement urbain
+description: Application de signalement urbain — Ngaoundéré 3e
 publish_to: none
 version: 1.0.0+1
 
@@ -8,6 +8,8 @@ environment:
 
 dependencies:
   flutter:
+    sdk: flutter
+  flutter_localizations:
     sdk: flutter
   supabase_flutter: ^2.8.0
   flutter_secure_storage: ^9.2.2
@@ -25,6 +27,10 @@ dependencies:
   flutter_riverpod: ^2.6.1
   flutter_dotenv: ^5.2.1
   cached_network_image: ^3.4.1
+  google_fonts: ^6.2.1
+  flutter_map: ^7.0.2
+  latlong2: ^0.9.1
+  just_audio: ^0.9.40
 
 dev_dependencies:
   flutter_test:
@@ -35,3 +41,4 @@ flutter:
   uses-material-design: true
   assets:
     - .env
+    - assets/images/

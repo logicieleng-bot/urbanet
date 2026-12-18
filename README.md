@@ -1,17 +1,20 @@
-# urbanet
+# Urbanet — Ngaoundéré 3e
 
-A new Flutter project.
+Application mobile Flutter de signalement urbain (Supabase + SQLite local + Riverpod).
 
-## Getting Started
+## Lancer
+1. Copier `.env.example` en `.env` et renseigner `SUPABASE_URL` et `SUPABASE_PUBLISHABLE_KEY` (le fichier `.env` est ignoré par git).
+2. `flutter pub get`
+3. `flutter run`
 
-This project is a starting point for a Flutter application.
+## Architecture
+- `lib/models/`, `lib/services/`, `lib/erreurs.dart` : logique métier (Supabase, SQLite, capteurs).
+- `lib/providers/providers.dart` : **Riverpod**, seul point de liaison entre les services et l'interface.
+- `lib/screens/`, `lib/widgets/`, `lib/core/` : interface (thème, formats, statuts).
+- `assets/images/logo.png` : logo ; icônes et écran de démarrage natifs Android dans `android/app/src/main/res/`.
 
-A few resources to get you started if this is your first Flutter project:
+## Parcours
+Splash → (session ? accueil : connexion). Consultation sans compte possible ; création, réactions et sujets suivis demandent une connexion.
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## À vérifier côté base (voir ANALYSE_CONFORMITE.md)
+Valeurs de `statut` (`core/statuts.dart`), type `insecurite`, fonction RPC `signalements_proches`, vue `signalements_details`, publication Realtime sur `signalements`.

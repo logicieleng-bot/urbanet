@@ -19,4 +19,6 @@ class AudioService {
   Future<String?> arreter() => _enregistreur.stop();
 
   Future<bool> enCours() => _enregistreur.isRecording();
+
+  Future<void> liberer() => _enregistreur.dispose();
 }

@@ -7,7 +7,11 @@ import 'supabase_client.dart';
 
 class SyncService {
   StreamSubscription<bool>? _abonnement;
+  final _termines = StreamController<int>.broadcast();
   bool _enCours = false;
+
+  /// Émet le nombre d'envois réussis après chaque synchronisation (pour rafraîchir l'interface).
+  Stream<int> get envoisTermines => _termines.stream;
 
   void demarrer() {
     _abonnement?.cancel();
@@ -46,6 +50,7 @@ class SyncService {
     } finally {
       _enCours = false;
     }
+    if (envoyes > 0) _termines.add(envoyes);
     return envoyes;
   }
 

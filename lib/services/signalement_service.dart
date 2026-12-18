@@ -46,12 +46,20 @@ class SignalementService {
   }
 
   Future<List<Signalement>> pourCarte() async {
-    final lignes = await supabase
-        .from('signalements_details')
-        .select()
-        .order('created_at', ascending: false)
-        .limit(500);
-    return lignes.map(Signalement.fromJson).toList();
+    try {
+      final lignes = await supabase
+          .from('signalements_details')
+          .select()
+          .order('created_at', ascending: false)
+          .limit(500);
+      final liste = lignes.map(Signalement.fromJson).toList();
+      await _local.enregistrer(liste);
+      return liste;
+    } catch (_) {
+      final locaux = await _local.lire(limite: 500);
+      if (locaux.isEmpty) rethrow;
+      return locaux;
+    }
   }
 
   Future<bool> creer(NouveauSignalement s) async {
